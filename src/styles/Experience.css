@@ -1,0 +1,46 @@
+.experience {
+  background-color: #f5f7fa;
+}
+
+.timeline {
+  border-left: 3px solid #4da6ff;
+  padding-left: 24px;
+  max-width: 800px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+/* the dot on the line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  background-color: #4da6ff;
+  border-radius: 50%;
+}
+
+.timeline-item h3 {
+  color: #0a192f;
+}
+
+.timeline-company {
+  color: #0a74da;
+  font-weight: bold;
+}
+
+.timeline-period {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.timeline-item ul {
+  padding-left: 20px;
+  color: #333;
+}

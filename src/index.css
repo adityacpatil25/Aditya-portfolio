@@ -1,0 +1,705 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+section {
+  padding: 80px 40px;
+}
+
+.section-title {
+  font-size: 32px;
+  margin-bottom: 24px;
+  color: #0a192f;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 60px 20px;
+  }
+}
+
+/* ===== Dark mode ===== */
+body {
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+[data-theme="dark"] body {
+  background-color: #0b1220;
+  color: #d6deeb;
+}
+
+[data-theme="dark"] .about,
+[data-theme="dark"] .experience,
+[data-theme="dark"] .certifications {
+  background-color: #0f1a2e;
+}
+
+[data-theme="dark"] .projects {
+  background-color: #0b1220;
+}
+
+[data-theme="dark"] .about-card,
+[data-theme="dark"] .project-card,
+[data-theme="dark"] .cert-card {
+  background-color: #16233d;
+  border-color: #233554;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .section-title,
+[data-theme="dark"] .about-card h3,
+[data-theme="dark"] .skill-group h3,
+[data-theme="dark"] .timeline-item h3,
+[data-theme="dark"] .project-card h3,
+[data-theme="dark"] .cert-card h3 {
+  color: #e6f1ff;
+}
+
+[data-theme="dark"] .about-text,
+[data-theme="dark"] .about-card p,
+[data-theme="dark"] .project-desc,
+[data-theme="dark"] .timeline-item ul {
+  color: #c3cfe2;
+}
+
+[data-theme="dark"] .timeline-period,
+[data-theme="dark"] .cert-date {
+  color: #8fa3bf;
+}
+
+[data-theme="dark"] .timeline-company,
+[data-theme="dark"] .cert-issuer,
+[data-theme="dark"] .project-links a {
+  color: #4da6ff;
+}
+
+[data-theme="dark"] .project-tag {
+  background-color: #1e3a5f;
+  color: #cfe6ff;
+}
+
+[data-theme="dark"] .skill-tag {
+  background-color: #16233d;
+  border: 1px solid #233554;
+}
+
+/* ===== Professional polish ===== */
+body {
+  font-family: "Inter", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* keep content in a centered 1100px column */
+section:not(.hero) {
+  padding-block: 96px;
+  padding-inline: max(24px, calc((100% - 1100px) / 2));
+}
+
+@media (max-width: 768px) {
+  section:not(.hero) {
+    padding-block: 64px;
+  }
+}
+
+/* card polish */
+.about-card,
+.project-card,
+.cert-card,
+.contact-card {
+  border-radius: 12px;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.about-card:hover,
+.cert-card:hover,
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(10, 25, 47, 0.14);
+}
+
+/* contact section has a dark background */
+.contact .section-heading h2 {
+  color: white;
+}
+.contact .section-heading p {
+  color: #ccd6f6;
+}
+.contact .section-eyebrow {
+  color: #4da6ff;
+}
+
+/* dark mode headings */
+[data-theme="dark"] .section-heading h2 {
+  color: #e6f1ff;
+}
+[data-theme="dark"] .section-heading p {
+  color: #8fa3bf;
+}
+[data-theme="dark"] .section-eyebrow {
+  color: #4da6ff;
+}
+[data-theme="dark"] .about-card:hover,
+[data-theme="dark"] .cert-card:hover,
+[data-theme="dark"] .project-card:hover {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* scroll-reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+[data-theme="dark"] .about-subheading,
+[data-theme="dark"] .focus-item h4 {
+  color: #e6f1ff;
+}
+
+[data-theme="dark"] .focus-item {
+  background-color: #16233d;
+  border-color: #233554;
+}
+
+[data-theme="dark"] .focus-item:hover {
+  border-color: #4da6ff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .focus-item p {
+  color: #c3cfe2;
+}
+
+[data-theme="dark"] .focus-icon {
+  background-color: #1e3a5f;
+}
+
+/* ===== Creative style upgrade ===== */
+
+/* Heading font */
+h1,
+h2,
+h3,
+h4,
+.logo {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.3px;
+}
+
+/* Gradient on the name */
+.hero-name {
+  background: linear-gradient(90deg, #ffffff 0%, #4da6ff 55%, #64ffda 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Numbered section labels: 01 / ABOUT ME */
+body {
+  counter-reset: sec;
+}
+
+.section-heading {
+  counter-increment: sec;
+}
+
+.section-eyebrow::before {
+  content: "0" counter(sec) " / ";
+  color: #64a8e8;
+}
+
+/* Accent bar draws itself when the section appears */
+.reveal .section-heading h2::after {
+  width: 0;
+  transition: width 0.9s ease 0.3s;
+}
+
+.reveal.visible .section-heading h2::after {
+  width: 72px;
+}
+
+/* Nav links: animated underline */
+.nav-links a {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #4da6ff;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Buttons: soft glow */
+.hero-btn:hover {
+  box-shadow: 0 8px 24px rgba(77, 166, 255, 0.4);
+}
+
+.hero-btn-filled {
+  box-shadow: 0 6px 20px rgba(77, 166, 255, 0.35);
+}
+
+/* Role label: soft glow */
+.hero-label {
+  box-shadow: 0 0 24px rgba(77, 166, 255, 0.2);
+}
+
+/* Skill tags: lift on hover */
+.skill-tag {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+.skill-tag:hover {
+  transform: translateY(-3px);
+  background-color: #4da6ff;
+  color: #0a192f;
+  box-shadow: 0 6px 16px rgba(77, 166, 255, 0.4);
+}
+
+/* Project cards: gradient bar on top */
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4da6ff, #64ffda);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.project-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Timeline dots: pulse */
+.timeline-item::before {
+  box-shadow: 0 0 0 4px rgba(77, 166, 255, 0.25);
+}
+
+/* Scroll progress bar at the top of the page */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #4da6ff, #64ffda);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: scroll-progress linear;
+  animation-timeline: scroll(root);
+}
+
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Selected text color */
+::selection {
+  background: #4da6ff;
+  color: #0a192f;
+}
+
+/* ===== Color themes ===== */
+
+/* Ocean is the default */
+:root,
+[data-accent="ocean"] {
+  --accent: #4da6ff;
+  --accent-strong: #0a74da;
+  --accent-2: #64ffda;
+  --accent-soft: #e6f2ff;
+  --accent-rgb: 77, 166, 255;
+  --deep: #0a192f;
+  --deep-2: #112240;
+  --deep-rgb: 10, 25, 47;
+}
+
+[data-accent="violet"] {
+  --accent: #a78bfa;
+  --accent-strong: #6d4ae0;
+  --accent-2: #f472b6;
+  --accent-soft: #efe9ff;
+  --accent-rgb: 167, 139, 250;
+  --deep: #140f2b;
+  --deep-2: #1f1742;
+  --deep-rgb: 20, 15, 43;
+}
+
+[data-accent="emerald"] {
+  --accent: #34d399;
+  --accent-strong: #047857;
+  --accent-2: #22d3ee;
+  --accent-soft: #dcfce7;
+  --accent-rgb: 52, 211, 153;
+  --deep: #06201a;
+  --deep-2: #0b2f27;
+  --deep-rgb: 6, 32, 26;
+}
+
+[data-accent="sunset"] {
+  --accent: #fb923c;
+  --accent-strong: #c2410c;
+  --accent-2: #f472b6;
+  --accent-soft: #ffedd5;
+  --accent-rgb: 251, 146, 60;
+  --deep: #1f0f0a;
+  --deep-2: #2e1710;
+  --deep-rgb: 31, 15, 10;
+}
+
+/* ----- Navbar ----- */
+[data-accent] .navbar {
+  background-color: rgba(var(--deep-rgb), 0.85);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+
+[data-accent] .nav-links a:hover {
+  color: var(--accent);
+}
+
+[data-accent] .nav-links a::after {
+  background: var(--accent);
+}
+
+[data-accent] .theme-btn:hover {
+  border-color: var(--accent);
+}
+
+/* ----- Hero ----- */
+[data-accent] .hero {
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(var(--accent-rgb), 0.22),
+      transparent 45%
+    ),
+    var(--deep);
+}
+
+[data-accent] .hero::before {
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb), 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.07) 1px, transparent 1px);
+}
+
+[data-accent] .hero-greeting {
+  color: var(--accent);
+}
+
+[data-accent] .hero-name {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    var(--accent) 55%,
+    var(--accent-2) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-accent] .hero-label {
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.2);
+}
+
+[data-accent] .hero-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+[data-accent] .hero-btn:hover {
+  background-color: var(--accent);
+  color: var(--deep);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.4);
+}
+
+[data-accent] .hero-btn-filled {
+  background-color: var(--accent);
+  color: var(--deep);
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.35);
+}
+
+[data-accent] .hero-btn-filled:hover {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+[data-accent] .pixel-frame {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+[data-accent] .pixel-frame canvas {
+  background: var(--deep);
+}
+
+/* ----- Section headings ----- */
+[data-accent] .section-eyebrow {
+  color: var(--accent-strong);
+}
+
+[data-accent] .section-eyebrow::before {
+  color: var(--accent-strong);
+  opacity: 0.7;
+}
+
+[data-accent] .section-heading h2::after {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* ----- About ----- */
+[data-accent] .about-card {
+  border-left-color: var(--accent);
+}
+
+[data-accent] .focus-item:hover {
+  border-color: var(--accent);
+}
+
+[data-accent] .focus-icon {
+  background: var(--accent-soft);
+}
+
+/* ----- Skills ----- */
+[data-accent] .skill-tag {
+  background-color: var(--deep);
+  color: var(--accent);
+}
+
+[data-accent] .skill-tag:hover {
+  background-color: var(--accent);
+  color: var(--deep);
+  box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.4);
+}
+
+/* ----- Experience ----- */
+[data-accent] .timeline {
+  border-left-color: var(--accent);
+}
+
+[data-accent] .timeline-item::before {
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.25);
+}
+
+[data-accent] .timeline-company {
+  color: var(--accent-strong);
+}
+
+/* ----- Projects ----- */
+[data-accent] .project-card::before {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+[data-accent] .project-tag {
+  background-color: var(--accent-soft);
+  color: var(--deep);
+}
+
+[data-accent] .project-links a {
+  color: var(--accent-strong);
+}
+
+/* ----- Certifications ----- */
+[data-accent] .cert-card {
+  border-top-color: var(--accent);
+}
+
+[data-accent] .cert-issuer {
+  color: var(--accent-strong);
+}
+
+[data-accent] .cert-btn {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+}
+
+[data-accent] .cert-btn:hover {
+  background-color: var(--accent-strong);
+  color: white;
+}
+
+[data-accent] .cert-btn-filled {
+  background-color: var(--accent-strong);
+  color: white;
+}
+
+[data-accent] .cert-btn-filled:hover {
+  background-color: transparent;
+  color: var(--accent-strong);
+}
+
+/* ----- Contact and footer ----- */
+[data-accent] .contact {
+  background-color: var(--deep);
+}
+
+[data-accent] .contact .section-eyebrow,
+[data-accent] .contact .section-eyebrow::before {
+  color: var(--accent);
+}
+
+[data-accent] .contact-card {
+  background-color: var(--deep-2);
+  border-left-color: var(--accent);
+}
+
+[data-accent] .contact-card h3,
+[data-accent] .contact-form h3 {
+  color: var(--accent);
+}
+
+[data-accent] .contact-form input,
+[data-accent] .contact-form textarea {
+  background-color: var(--deep-2);
+  border-color: rgba(var(--accent-rgb), 0.25);
+}
+
+[data-accent] .contact-form input:focus,
+[data-accent] .contact-form textarea:focus {
+  border-color: var(--accent);
+}
+
+[data-accent] .contact-form button {
+  background-color: var(--accent);
+  color: var(--deep);
+}
+
+[data-accent] .footer {
+  background-color: var(--deep);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+
+/* ----- Scroll bar and text selection ----- */
+[data-accent] body::before {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+[data-accent] ::selection {
+  background: var(--accent);
+  color: var(--deep);
+}
+
+/* ----- Dark mode versions (text must stay bright on dark cards) ----- */
+[data-theme="dark"][data-accent] .section-eyebrow,
+[data-theme="dark"][data-accent] .section-eyebrow::before,
+[data-theme="dark"][data-accent] .timeline-company,
+[data-theme="dark"][data-accent] .cert-issuer,
+[data-theme="dark"][data-accent] .project-links a {
+  color: var(--accent);
+}
+
+[data-theme="dark"][data-accent] .focus-icon {
+  background-color: rgba(var(--accent-rgb), 0.18);
+}
+
+[data-theme="dark"][data-accent] .project-tag {
+  background-color: rgba(var(--accent-rgb), 0.18);
+  color: var(--accent);
+}
+
+[data-theme="dark"][data-accent] .skill-tag {
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+}
+
+[data-theme="dark"][data-accent] .cert-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+[data-theme="dark"][data-accent] .cert-btn:hover {
+  background-color: var(--accent);
+  color: var(--deep);
+}
+
+[data-theme="dark"][data-accent] .cert-btn-filled {
+  background-color: var(--accent);
+  color: var(--deep);
+}
+
+[data-theme="dark"][data-accent] .cert-btn-filled:hover {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+[data-theme="dark"] .edu-card {
+  background-color: #16233d;
+  border-color: #233554;
+  border-top-color: #4da6ff;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .edu-card h3 {
+  color: #e6f1ff;
+}
+
+[data-theme="dark"] .edu-level {
+  background-color: #1e3a5f;
+  color: #cfe6ff;
+}
+
+[data-theme="dark"] .edu-institute {
+  color: #4da6ff;
+}
+
+[data-theme="dark"] .edu-meta {
+  color: #8fa3bf;
+  border-top-color: #233554;
+}

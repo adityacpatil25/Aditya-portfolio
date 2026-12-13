@@ -1,0 +1,33 @@
+.certifications {
+  background-color: #f5f7fa;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  background: white;
+  padding: 20px 24px;
+  border-radius: 8px;
+  border-top: 4px solid #4da6ff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.cert-card h3 {
+  font-size: 17px;
+  color: #0a192f;
+  margin-bottom: 8px;
+}
+
+.cert-issuer {
+  color: #0a74da;
+  font-weight: bold;
+}
+
+.cert-date {
+  color: #666;
+  font-size: 14px;
+}

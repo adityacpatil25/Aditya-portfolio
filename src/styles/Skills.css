@@ -1,0 +1,22 @@
+.skill-group {
+  margin-bottom: 24px;
+}
+
+.skill-group h3 {
+  margin-bottom: 10px;
+  color: #0a192f;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tag {
+  background-color: #0a192f;
+  color: #4da6ff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}

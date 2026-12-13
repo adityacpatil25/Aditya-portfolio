@@ -1,0 +1,38 @@
+.section-heading {
+  margin-bottom: 40px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #0a74da;
+}
+
+.section-heading h2 {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #0a192f;
+}
+
+/* accent bar under every heading */
+.section-heading h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4da6ff, #64ffda);
+}
+
+.section-heading p {
+  max-width: 640px;
+  margin-top: 14px;
+  color: #556070;
+}

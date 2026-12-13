@@ -1,0 +1,125 @@
+.about {
+  background-color: #f5f7fa;
+}
+
+.about-text {
+  max-width: 700px;
+  margin-bottom: 32px;
+  color: #333;
+}
+
+.about-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.about-card {
+  background: white;
+  padding: 20px 24px;
+  border-radius: 8px;
+  border-left: 4px solid #4da6ff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  min-width: 240px;
+}
+
+.about-card h3 {
+  margin-bottom: 8px;
+  color: #0a192f;
+}
+
+.about-subheading {
+  margin: 40px 0 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0a192f;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.focus-item {
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.focus-item:hover {
+  transform: translateY(-6px);
+  border-color: #4da6ff;
+  box-shadow: 0 14px 30px rgba(10, 25, 47, 0.14);
+}
+
+.focus-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  font-size: 22px;
+  background: #e6f2ff;
+  border-radius: 10px;
+}
+
+.focus-item h4 {
+  margin-bottom: 8px;
+  font-size: 17px;
+  color: #0a192f;
+}
+
+.focus-item p {
+  font-size: 15px;
+  color: #556070;
+}
+
+/* ===== Photo beside the intro ===== */
+.about-top {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-top .about-text {
+  margin-bottom: 0;
+  max-width: none;
+  font-size: 17px;
+}
+
+.about-photo-wrap {
+  width: 100%;
+}
+
+.pixel-frame {
+  padding: 5px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #4da6ff, #64ffda);
+  box-shadow: 0 20px 50px rgba(10, 25, 47, 0.25);
+}
+
+.pixel-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  border-radius: 13px;
+  background: #0a192f;
+}
+
+@media (max-width: 860px) {
+  .about-top {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 28px;
+  }
+
+  .about-photo-wrap {
+    width: min(280px, 80%);
+  }
+}
